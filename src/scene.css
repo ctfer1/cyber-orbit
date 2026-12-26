@@ -1,0 +1,174 @@
+.network-scene {
+  overflow: hidden;
+  border: 1px solid #394967;
+  border-radius: 22px;
+  background: #111b30;
+  color: #f3f8ff;
+  box-shadow: 0 16px 45px rgba(5, 10, 27, 0.2);
+}
+
+.network-scene__stage {
+  position: relative;
+  height: clamp(300px, 36vw, 480px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 66%, rgba(39, 182, 163, 0.2), transparent 37%),
+    radial-gradient(ellipse at 82% 35%, rgba(145, 91, 220, 0.24), transparent 42%),
+    radial-gradient(ellipse at 53% 78%, rgba(76, 121, 228, 0.18), transparent 48%),
+    linear-gradient(145deg, #102a40, #111932 70%);
+}
+
+.network-scene__stage::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-image: linear-gradient(rgba(196, 225, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(196, 225, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  pointer-events: none;
+}
+
+.network-scene__canvas { position: absolute; inset: 0; }
+.network-scene__canvas canvas { display: block; touch-action: manipulation; }
+.network-fallback { height: 100%; display: grid; place-items: center; padding: 64px 30px; color: #e5f3ff; text-align: center; line-height: 1.6; font-size: 14px; }
+
+.network-scene__stage-top,
+.network-scene__stage-bottom {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d1e0f3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.network-scene__stage-top { top: 20px; }
+.network-scene__stage-bottom { bottom: 20px; color: #c9ddf2; }
+.network-scene__map-tag, .network-scene__simulation {
+  padding: 8px 10px;
+  border: 1px solid rgba(185, 213, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(12, 26, 48, 0.8);
+}
+.network-scene__map-tag i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #c6f77a;
+  box-shadow: 0 0 12px #c6f77a;
+}
+.network-scene__simulation { color: #e9d8ff; }
+.network-scene__stage-bottom span:first-child { color: #c6f77a; }
+
+.network-scene__discovery {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 20px;
+  border-top: 1px solid #38475f;
+  border-bottom: 1px solid #38475f;
+  background: linear-gradient(110deg, #1d304a, #222541);
+}
+.network-scene__discovery-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid var(--node-color);
+  border-radius: 13px;
+  color: var(--node-color);
+  font-size: 20px;
+}
+.network-scene__discovery-label { color: var(--node-color); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
+.network-scene__discovery p { margin: 3px 0 0; color: #f3f8ff; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.network-scene__controls-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 17px 20px 10px; }
+.network-scene__controls-heading strong { font-size: 14px; }
+.network-scene__controls-heading span { color: #bdcde0; font-size: 11px; }
+.network-scene__controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px; }
+
+.network-scene__node {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 108px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 13px;
+  border: 1px solid #40506a;
+  border-radius: 14px;
+  background: #19263e;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.network-scene__node:hover { transform: translateY(-3px); border-color: var(--node-color); background: #273752; }
+.network-scene__node.is-selected { border-color: var(--node-color); background: #283a52; box-shadow: inset 0 3px 0 var(--node-color); }
+.network-scene__node:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.network-scene__node-top { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+.network-scene__node-number { color: #c4d4e7; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+.network-scene__node-dot { color: var(--node-color); font-size: 17px; line-height: 1; }
+.network-scene__node-name { font-size: 14px; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
+.network-scene__node-description { color: #c2d1e1; font-size: 12px; line-height: 1.35; }
+
+/* A colorful frame for the interactive network, keeping the planets in focus. */
+.network-scene {
+  border-color: #8972b8;
+  background: #1d193b;
+  box-shadow: 0 16px 45px rgba(9, 5, 30, 0.35);
+}
+.network-scene__stage {
+  background:
+    radial-gradient(ellipse at 18% 65%, rgba(36, 209, 190, 0.24), transparent 37%),
+    radial-gradient(ellipse at 82% 30%, rgba(174, 96, 240, 0.32), transparent 42%),
+    radial-gradient(ellipse at 55% 82%, rgba(255, 132, 148, 0.12), transparent 43%),
+    linear-gradient(145deg, #123449, #1b1740 72%);
+}
+.network-scene__stage::before {
+  background-image: linear-gradient(rgba(208, 192, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(208, 192, 255, 0.07) 1px, transparent 1px);
+}
+.network-scene__stage-top, .network-scene__stage-bottom { color: #f3efff; text-shadow: 0 1px 4px #0b1029, 0 1px 8px #0b1029; }
+.network-scene__map-tag, .network-scene__simulation { border-color: #8b76b4; background: rgba(21, 17, 49, 0.94); }
+.network-scene__map-tag i { background: #92f4e3; box-shadow: 0 0 12px #92f4e3; }
+.network-scene__simulation { color: #efdfff; }
+.network-scene__stage-bottom span:first-child { color: #ffe28a; }
+.network-scene__discovery { border-color: #655185; background: linear-gradient(110deg, #204653, #3b285b); }
+.network-scene__discovery-icon { background: #171b38; box-shadow: 0 0 16px rgba(145, 244, 226, 0.12); }
+.network-scene__discovery p { color: #fff; }
+.network-scene__controls-heading span { color: #d8d4ec; }
+.network-scene__node { border-color: #655985; background: #30274f; }
+.network-scene__node:hover { border-color: var(--node-color); background: #493868; }
+.network-scene__node.is-selected { border-color: var(--node-color); background: #3d3965; box-shadow: inset 0 3px 0 var(--node-color), 0 4px 16px rgba(10, 7, 30, 0.3); }
+.network-scene__node.is-selected:hover { background: #514477; }
+.network-scene__node:focus-visible { outline-color: #ffe28a; }
+.network-scene__node-number, .network-scene__node-description { color: #e1def1; }
+
+@media (max-width: 600px) {
+  .network-scene__stage { height: 280px; }
+  .network-scene__stage-top, .network-scene__stage-bottom { right: 12px; left: 12px; font-size: 9px; }
+  .network-scene__stage-top { top: 12px; }
+  .network-scene__stage-bottom { bottom: 14px; }
+  .network-scene__stage-bottom span:first-child { display: none; }
+  .network-scene__stage-bottom { justify-content: center; }
+  .network-scene__controls-heading { align-items: flex-start; flex-direction: column; gap: 3px; padding: 14px 16px 10px; }
+  .network-scene__controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .network-scene__node { min-height: 100px; }
+}
+
+.network-scene--reduced-motion .network-scene__node { transition: none; }
+.network-scene--reduced-motion .network-scene__node:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .network-scene__node { transition: none; }
+  .network-scene__node:hover { transform: none; }
+}

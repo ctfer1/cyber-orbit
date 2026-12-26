@@ -1,0 +1,58 @@
+.inv-root {
+  --inv-text: #eff7ff;
+  --inv-muted: #c4d3e4;
+  --inv-accent: #80eee0;
+  color: var(--inv-text);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+}
+.inv-root *, .inv-root *::before, .inv-root *::after { box-sizing: border-box; }
+.inv-root button { font: inherit; }
+.inv-inner { width: min(100%, 720px); margin: 0 auto; }
+.inv-panel { padding: clamp(22px, 4vw, 38px); border: 1px solid #64578d; border-radius: 20px; background: #1c2440; }
+.inv-kicker, .inv-clue-label { color: var(--inv-accent); font-size: 12px; font-weight: 800; letter-spacing: .07em; }
+.inv-panel h2 { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.025em; line-height: 1.2; }
+.inv-panel h2 svg { flex: 0 0 auto; color: var(--inv-accent); }
+.inv-panel h2:focus-visible { outline: 3px solid #ffe17c; outline-offset: 4px; border-radius: 3px; }
+.inv-panel h2:focus:not(:focus-visible) { outline: none; }
+.inv-panel p { margin: 10px 0 0; color: var(--inv-muted); line-height: 1.6; }
+.inv-safety { display: flex; gap: 10px; margin-top: 22px; padding: 14px; border-radius: 12px; background: #203854; color: #e2f1f5; font-size: 14px; line-height: 1.5; }
+.inv-safety svg { flex: 0 0 auto; color: var(--inv-accent); }
+.inv-clue { margin-top: 20px; padding: 20px; border: 1px solid #547588; border-radius: 12px; background: #192e42; overflow-wrap: anywhere; }
+.inv-clue-label { display: flex; align-items: center; gap: 8px; }
+.inv-clue p { color: var(--inv-text); }
+.inv-clue .inv-clue-meta { margin-top: 12px; color: var(--inv-muted); font-size: 14px; }
+.inv-timeline { display: grid; gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
+.inv-timeline li { padding: 12px 14px; border-radius: 10px; background: #293653; }
+.inv-timeline strong { display: inline-block; min-width: 100px; color: var(--inv-accent); }
+.inv-choices { display: grid; gap: 9px; margin-top: 20px; }
+.inv-choice { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 66px; padding: 12px 14px; border: 2px solid #60769a; border-radius: 12px; background: #202f4b; color: var(--inv-text); text-align: left; cursor: pointer; }
+.inv-choice:hover { border-color: #83f4e4; background: #293f60; }
+.inv-choice.is-correct { border-color: #68eec5; background: #174a42; }
+.inv-choice.is-incorrect { border-color: #ff9c8f; background: #542f3b; }
+.inv-choice-letter { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 10px; background: #514779; font-weight: 800; }
+.inv-choice-copy { flex: 1; min-width: 0; }
+.inv-choice-copy strong, .inv-choice-copy small { display: block; }
+.inv-choice-copy strong { font-size: 15px; }
+.inv-choice-copy small { margin-top: 4px; color: #c5d8e3; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.inv-choice > svg { flex: 0 0 auto; }
+.inv-feedback { display: flex; gap: 10px; margin-top: 12px; padding: 14px; border-left: 4px solid #68eec5; border-radius: 10px; background: #174a42; color: #e4fff7; font-size: 14px; line-height: 1.5; }
+.inv-feedback.is-incorrect { border-color: #ff9c8f; background: #542f3b; color: #fff0ed; }
+.inv-feedback svg { flex: 0 0 auto; margin-top: 2px; }
+.inv-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.inv-next, .inv-back { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 11px 18px; border: 1px solid #80eee0; border-radius: 11px; font-weight: 800 !important; cursor: pointer; }
+.inv-next { margin-left: auto; background: #80eee0; color: #102b30; }
+.inv-back { background: transparent; color: #e3fff9; }
+.inv-next:hover:not(:disabled) { background: #b5fff4; }
+.inv-back:hover { background: #293f60; }
+.inv-next:disabled { border-color: #445c65; background: #273c46; color: #bacbd0; cursor: not-allowed; }
+.inv-root button:focus-visible { outline: 3px solid #ffe17c; outline-offset: 3px; }
+.inv-panel .inv-hint { margin-top: 12px; font-size: 13px; }
+@media (max-width: 440px) {
+  .inv-panel { padding: 20px; }
+  .inv-actions { flex-direction: column; }
+  .inv-next, .inv-back { width: 100%; margin-left: 0; }
+  .inv-timeline strong { display: block; margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inv-root *, .inv-root *::before, .inv-root *::after { transition: none !important; animation: none !important; }
+}
