@@ -2,6 +2,9 @@
 
 A browser-based cybersecurity learning prototype for curious young learners (roughly ages 10–14) and beginners. The enterprise-inspired cases are fictional; there are no live security integrations or response actions. In real life, don't open suspicious links; ask a trusted adult for help.
 
+**Live app:** https://cyber-orbit.vercel.app  
+**Source:** https://github.com/ctfer1/cyber-orbit
+
 ## Getting started
 
 Requires Node.js 20.19+ (or 22.12+) and npm. From this directory:
@@ -12,6 +15,8 @@ npm.cmd run dev
 ```
 
 Open the local URL printed by Vite. To check types and create a production build, run `npm.cmd run build`; `npm.cmd run preview` serves the build locally.
+
+The Vercel project was deployed with the CLI and is not currently connected to GitHub for automatic deployments. A GitHub push alone does not update the live site.
 
 ## What's included
 
